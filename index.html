@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kakeibo de Raul</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700;800&family=Noto+Sans+JP:wght@700;900&family=Space+Mono:wght@400;700&family=Yellowtail&display=swap">
+<style>
+/* Layout: a stack of anime-style posters — huge condensed type, halftone, katakana and print marks around real figures */
+:root{
+  --paper:#f3efe3;
+  --paper-2:#e8e2d0;
+  --ink:#14211f;
+  --teal:#13a8a6;
+  --teal-deep:#0c5e5f;
+  --pink:#e8547a;
+  --mute:#5b6a66;
+  --line:rgba(20,33,31,.18);
+  --f-display:"Anton","Impact","Arial Narrow",sans-serif;
+  --f-body:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-jp:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-mono:"Space Mono",ui-monospace,Menlo,monospace;
+  --f-script:"Yellowtail","Brush Script MT",cursive;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px;
+  background-image:radial-gradient(rgba(20,33,31,.07) 1px,transparent 1.2px);background-size:6px 6px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.mono{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.num{font-variant-numeric:tabular-nums}
+
+/* poster frame */
+.poster{position:relative;background:var(--paper);border:2px solid var(--ink);padding:22px clamp(16px,4vw,40px);overflow:hidden}
+.poster.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.poster.teal{background:var(--teal);border-color:var(--ink)}
+.metarow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;border-bottom:1.5px solid currentColor;padding-bottom:10px}
+.metarow .rule{flex:1;min-width:30px;height:1px;background:currentColor;opacity:.5}
+
+/* HERO */
+.hero{padding-bottom:0}
+.hero::before{content:"";position:absolute;right:-60px;top:70px;width:min(62%,560px);aspect-ratio:1;background:var(--teal);z-index:0}
+.hero::after{content:"";position:absolute;right:-60px;top:70px;width:min(62%,560px);aspect-ratio:1;z-index:0;
+  background-image:radial-gradient(rgba(12,94,95,.55) 1.6px,transparent 2px);background-size:9px 9px;
+  -webkit-mask-image:linear-gradient(200deg,#000 10%,transparent 75%);mask-image:linear-gradient(200deg,#000 10%,transparent 75%)}
+.hero>*{position:relative;z-index:1}
+.hero-title{font-family:var(--f-display);font-weight:400;line-height:.84;text-transform:uppercase;margin:22px 0 0;
+  font-size:clamp(78px,17vw,190px);letter-spacing:-.01em}
+.hero-title span{display:block}
+.hero-title .outline{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.script{font-family:var(--f-script);color:var(--pink);font-size:clamp(72px,14vw,160px);line-height:1;position:absolute;
+  left:clamp(110px,30vw,330px);top:clamp(120px,22vw,240px);transform:rotate(-9deg);z-index:2;text-shadow:3px 3px 0 var(--paper);pointer-events:none}
+.vert{position:absolute;right:clamp(14px,3vw,34px);top:84px;writing-mode:vertical-rl;font-family:var(--f-jp);font-weight:900;
+  font-size:clamp(40px,8vw,84px);line-height:1;color:var(--ink);letter-spacing:.05em;z-index:2}
+.vert small{font-size:.28em;font-weight:700;display:block;margin-top:10px;letter-spacing:.2em}
+.hero-sub{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:end;margin-top:20px;max-width:640px}
+.hero-sub .big{font-family:var(--f-display);font-size:clamp(44px,8vw,64px);line-height:.9}
+.hero-sub p{margin:0;font-size:15px;max-width:40ch}
+.hero-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin:26px calc(-1*clamp(16px,4vw,40px)) 0;
+  padding:14px clamp(16px,4vw,40px);background:var(--ink);color:var(--paper)}
+.barcode{height:30px;width:120px;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 4px,currentColor 4px 5px,transparent 5px 8px,currentColor 8px 11px,transparent 11px 12px)}
+.checker{width:72px;height:24px;background:conic-gradient(currentColor 25%,transparent 0 50%,currentColor 0 75%,transparent 0) 0 0/12px 12px}
+.pill{border:1.5px solid currentColor;border-radius:999px;padding:4px 14px}
+.pill.solid{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+
+/* section header */
+.shead{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:6px 0 18px}
+.shead .no{font-family:var(--f-display);font-size:64px;line-height:.8;color:var(--teal)}
+.dark .shead .no{color:var(--teal)}
+.shead h2{font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:clamp(34px,6vw,52px);line-height:.9;margin:0;letter-spacing:.01em}
+.shead .jp{font-family:var(--f-jp);font-weight:900;font-size:18px;opacity:.55;margin-left:auto}
+
+/* stat tiles */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{border:2px solid var(--ink);padding:12px 14px 14px;background:var(--paper);display:flex;flex-direction:column;gap:2px}
+.stat .v{font-family:var(--f-display);font-size:clamp(34px,5vw,46px);line-height:1}
+.stat.ink{background:var(--ink);color:var(--paper)}
+.stat.teal{background:var(--teal);color:var(--ink)}
+.stat.pink{background:var(--pink);color:var(--paper);border-color:var(--ink)}
+.dark .stat{border-color:var(--paper)}
+.dark .stat:not(.teal):not(.pink){background:transparent;color:var(--paper)}
+
+.charts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.panel{border:2px solid var(--ink);background:var(--paper);padding:14px;min-width:0}
+.panel h3{margin:0 0 6px;font-family:var(--f-body);font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.panel h3 .mono{font-weight:400;color:var(--mute)}
+.panel svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:12px}
+.legend i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;border:1px solid var(--ink)}
+
+/* tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:inherit;cursor:pointer;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:8px 16px;display:flex;align-items:baseline;gap:10px}
+.tab b{font-family:var(--f-display);font-weight:400;font-size:26px;line-height:1}
+.tab span{font-family:var(--f-jp);font-weight:700;font-size:13px}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper);box-shadow:4px 4px 0 var(--teal)}
+.tab:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.month-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.tablewrap{overflow-x:auto;border:2px solid var(--ink);background:var(--paper)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--ink);color:var(--paper);font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+td.r,th.r{text-align:right}
+tfoot td{background:var(--teal);font-weight:800;border-bottom:0}
+.tag{font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border:1.5px solid var(--ink);white-space:nowrap}
+.tag.f{background:var(--ink);color:var(--paper)}
+.tag.v{background:var(--paper)}
+.est{font-family:var(--f-mono);font-size:10px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+
+/* analysis */
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.block{border-top:3px solid var(--teal);padding-top:12px;min-width:0}
+.block h3{font-family:var(--f-display);font-weight:400;font-size:26px;text-transform:uppercase;margin:0 0 4px;line-height:1}
+.block .jp{font-family:var(--f-jp);font-weight:700;font-size:12px;color:var(--teal);letter-spacing:.15em}
+.block p,.block li{font-size:15px}
+.block ol{padding-left:20px;margin:8px 0 0;display:flex;flex-direction:column;gap:8px}
+.dark .block p,.dark .block li{color:#d9d5c8}
+
+.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.goal{border:2px solid var(--ink);background:var(--paper);padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0;box-shadow:6px 6px 0 var(--ink)}
+.goal .k{font-family:var(--f-display);font-size:48px;line-height:.9;color:var(--teal-deep)}
+.goal h3{margin:0;font-size:18px;font-weight:800;line-height:1.2}
+.goal p{margin:0;font-size:14.5px}
+.meter{height:14px;border:1.5px solid var(--ink);position:relative;background:repeating-linear-gradient(90deg,transparent 0 9px,var(--line) 9px 10px)}
+.meter b{position:absolute;inset:0 auto 0 0;background:var(--pink)}
+.meter s{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+
+.learn{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 28px;align-items:start}
+.learn .jpbig{font-family:var(--f-jp);font-weight:900;font-size:clamp(56px,10vw,110px);line-height:.95;writing-mode:vertical-rl;color:var(--ink)}
+.learn p{font-size:clamp(16px,2vw,19px);max-width:62ch;margin:0 0 12px;font-weight:500}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;color:var(--mute)}
+
+@media (max-width:820px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .charts,.month-grid{grid-template-columns:minmax(0,1fr)}
+  .cols3,.goals{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .vert{font-size:34px;top:80px}
+  .script{left:90px;top:150px}
+  .learn{grid-template-columns:minmax(0,1fr)}
+  .learn .jpbig{writing-mode:horizontal-tb;font-size:54px}
+  .hero-sub{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .bar{transition:opacity .2s}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<!-- HERO -->
+<header class="poster hero">
+  <div class="metarow mono">
+    <span>19.5046° N, 99.1469° W</span><span class="rule"></span><span>ESCOM · IPN</span><span class="rule"></span><span>MXN</span>
+  </div>
+  <div class="vert">家計簿<small>KAKEIBO</small></div>
+  <h1 class="hero-title"><span>Mis</span><span class="outline">Finan</span><span>zas</span></h1>
+  <div class="script">Raul</div>
+  <div class="hero-sub">
+    <div class="big num">SEP—NOV<br>2026</div>
+    <p><strong>Análisis financiero personal.</strong> Tres meses de mesadas, pasajes de Metro y Mexibús y el pan de dulce con el que desayunamos en casa, anotados día por día, incluso los días de $0.</p>
+  </div>
+  <div class="hero-foot mono">
+    <div class="barcode" aria-hidden="true"></div>
+    <span>Morales Gómez Luis Raul</span>
+    <span class="pill">Fundamentos Económicos</span>
+    <span class="pill solid">3CM2</span>
+    <div class="checker" aria-hidden="true"></div>
+  </div>
+</header>
+
+<!-- 01 RESUMEN -->
+<section class="poster">
+  <div class="shead"><span class="no">01</span><h2>Resumen del<br>trimestre</h2><span class="jp">四半期まとめ</span></div>
+  <div class="stats">
+    <div class="stat ink"><span class="mono">Ingresos totales</span><span class="v num">$3,545</span></div>
+    <div class="stat pink"><span class="mono">Gastos totales</span><span class="v num">$3,032</span></div>
+    <div class="stat"><span class="mono">Ahorro total</span><span class="v num">$513</span></div>
+    <div class="stat teal"><span class="mono">% ahorrado</span><span class="v num">14.5%</span></div>
+  </div>
+  <div class="charts">
+    <div class="panel">
+      <h3>Ingresos vs gastos vs ahorro <span class="mono">MXN</span></h3>
+      <svg id="chartBars" viewBox="0 0 480 260" role="img" aria-label="Barras de ingresos, gastos y ahorro por mes"></svg>
+      <div class="legend"><span><i style="background:var(--ink)"></i>Ingresos</span><span><i style="background:var(--pink)"></i>Gastos</span><span><i style="background:var(--teal)"></i>Ahorro</span></div>
+    </div>
+    <div class="panel">
+      <h3>Fijos vs variables <span class="mono">por mes</span></h3>
+      <svg id="chartStack" viewBox="0 0 380 260" role="img" aria-label="Barras apiladas de gastos fijos y variables por mes"></svg>
+      <div class="legend"><span><i style="background:var(--ink)"></i>Fijos (transporte)</span><span><i style="background:var(--paper-2)"></i>Variables (alimentación)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 POR MES -->
+<section class="poster">
+  <div class="shead"><span class="no">02</span><h2>Gastos<br>por mes</h2><span class="jp">月別</span></div>
+  <div class="tabs" role="tablist" aria-label="Elegir mes">
+    <button class="tab" role="tab" id="tab-sep" data-m="sep" aria-selected="true"><b>SEP</b><span>9月</span></button>
+    <button class="tab" role="tab" id="tab-oct" data-m="oct" aria-selected="false"><b>OCT</b><span>10月</span></button>
+    <button class="tab" role="tab" id="tab-nov" data-m="nov" aria-selected="false"><b>NOV</b><span>11月</span></button>
+  </div>
+  <div style="margin-top:16px" class="stats" id="mStats"></div>
+  <div class="month-grid">
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Categoría</th><th>Tipo</th><th class="r">Monto</th><th class="r">Veces</th></tr></thead>
+        <tbody id="mBody"></tbody>
+        <tfoot><tr><td colspan="2" id="mTotLabel">Total</td><td class="r num" id="mTot"></td><td></td></tr></tfoot>
+      </table>
+    </div>
+    <div class="panel">
+      <h3>Distribución <span class="mono" id="mLabel"></span></h3>
+      <svg id="mDonut" viewBox="0 0 300 220" role="img" aria-label="Distribución de gastos del mes"></svg>
+      <div class="legend" id="mLegend"></div>
+    </div>
+  </div>
+  <p class="note" id="mNote"></p>
+</section>
+
+<!-- 03 TRIMESTRE -->
+<section class="poster teal">
+  <div class="shead"><span class="no" style="color:var(--ink)">03</span><h2>¿A dónde se<br>fue el dinero?</h2><span class="jp">支出の内訳</span></div>
+  <div class="charts" style="margin-top:0">
+    <div class="panel">
+      <h3>Trimestre por categoría <span class="mono">$3,032</span></h3>
+      <svg id="tBars" viewBox="0 0 480 250" role="img" aria-label="Gasto del trimestre por categoría"></svg>
+    </div>
+    <div class="panel">
+      <h3>Fijo vs variable <span class="mono">trimestre</span></h3>
+      <svg id="tDonut" viewBox="0 0 300 220" role="img" aria-label="Fijos 27 por ciento, variables 73 por ciento"></svg>
+      <div class="legend"><span><i style="background:var(--ink)"></i>Fijos $820 · 27.0%</span><span><i style="background:var(--pink)"></i>Variables $2,212 · 73.0%</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 ANALISIS -->
+<section class="poster dark">
+  <div class="shead"><span class="no">04</span><h2>Mi análisis<br>personal</h2><span class="jp" style="color:var(--paper)">分析</span></div>
+  <div class="cols3">
+    <div class="block">
+      <span class="jp">発見</span>
+      <h3>Lo que descubrí</h3>
+      <p>Mis ingresos son variados y dependen de la mesada y algunos apoyos extra. Mi mayor hallazgo es que más del 70% de mis gastos se va en comida, sobre todo en el pan de dulce ($37) que compro casi a diario para que mi familia y yo desayunemos. No es un antojo: es un gasto que hago para la casa.</p>
+    </div>
+    <div class="block">
+      <span class="jp">心配</span>
+      <h3>Mis preocupaciones</h3>
+      <p>Mi ahorro trimestral fue del 14.5%. Logré superávit en los tres meses (siempre ingresó más de lo que gasté), pero dependo mucho de ingresos variables. Si falto a clases o no tengo ingresos por varios días, no alcanzo a comprar el pan para el desayuno. Mi meta es encontrar un equilibrio para no descapitalizarme.</p>
+    </div>
+    <div class="block">
+      <span class="jp">パターン</span>
+      <h3>Mis patrones</h3>
+      <ol>
+        <li><strong>El pan del desayuno.</strong> Es mi gasto más recurrente: $1,665 en el trimestre, más de la mitad de todo lo que gasté.</li>
+        <li><strong>Transporte estable.</strong> Mi único gasto fijo: Metro a $10 o Mexibús a $20. No lo puedo evitar y se mantiene entre $240 y $310 al mes.</li>
+        <li><strong>Días de cero gastos.</strong> Los fines de semana o días sin clases gasto $0. Cuando estoy en casa no gasto por gastar.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 05 OBJETIVOS -->
+<section class="poster">
+  <div class="shead"><span class="no">05</span><h2>Objetivos<br>financieros</h2><span class="jp">目標</span></div>
+  <div class="goals">
+    <div class="goal">
+      <span class="k num">14.5→30%</span>
+      <h3>Aumentar mi tasa de ahorro</h3>
+      <div class="meter" aria-label="Ahorro actual 14.5% de una meta de 30%"><b style="width:14.5%"></b><s style="left:30%"></s></div>
+      <p>Separar el dinero del ahorro en cuanto reciba mi mesada, antes de destinarlo al transporte y al desayuno.</p>
+    </div>
+    <div class="goal">
+      <span class="k num">$37/día</span>
+      <h3>Optimizar el gasto del desayuno</h3>
+      <p>No se trata de dejar de comprar el pan, sino de hacerlo más rendidor: buscar una panadería con mejor precio o comprar piezas más grandes una vez a la semana.</p>
+    </div>
+    <div class="goal">
+      <span class="k num">$10 · $20</span>
+      <h3>Fondo para transporte</h3>
+      <p>Administrar mejor las recargas del Metro para no descapitalizarme los días que toca pagar los $20 del Mexibús.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 APRENDI -->
+<section class="poster">
+  <div class="shead"><span class="no">06</span><h2>Lo que aprendí</h2></div>
+  <div class="learn">
+    <div class="jpbig" aria-hidden="true">学び</div>
+    <div>
+      <p>Este ejercicio me ayudó a ver que mi dinero no se va en cosas sin sentido: cubre mis traslados diarios y el pan con el que desayunamos en mi casa.</p>
+      <p>Mi mayor reto es organizar mis ingresos variables para que alcancen a cubrir el pan diario sin descuidar mi meta de ahorro. Anotar incluso los días de $0 me ayudó a darme cuenta de que los fines de semana soy muy buen administrador.</p>
+      <p>Mi meta ahora es aplicar esa misma disciplina durante la semana para hacer rendir el presupuesto del desayuno.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="foot mono">
+  <span>Análisis financiero personal · Septiembre a noviembre 2026</span>
+  <span>Morales Gómez Luis Raul · 3CM2 · ESCOM</span>
+</footer>
+</div>
+
+<script>
+const C={ink:'#14211f',teal:'#13a8a6',deep:'#0c5e5f',pink:'#e8547a',paper:'#f3efe3',paper2:'#e8e2d0',mute:'#5b6a66',line:'rgba(20,33,31,.15)'};
+const fmt=n=>'$'+n.toLocaleString('en-US');
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e}
+
+const months={
+  sep:{name:'Septiembre',ing:1270,fij:240,var:901,
+    rows:[['Pan de dulce','v',629,'17'],['Antojos (torta, cuernitos, baguette, chilaquiles)','v',228,'6'],['Tortillas','v',44,'2'],['Pasaje Metro','f',200,'20'],['Pasaje Mexibús','f',40,'2']],
+    note:'Septiembre fue el mes con más ingresos ($1,270), pero también el de más gasto ($1,141).'},
+  oct:{name:'Octubre',ing:1150,fij:310,var:621,
+    rows:[['Pan de dulce','v',481,'13'],['Antojos (cuernitos y otros)','v',78,'3'],['Tortillas','v',62,'3'],['Pasaje Metro','f',250,'25'],['Pasaje Mexibús','f',60,'2']],
+    note:'Octubre fue el mes con mejor ahorro: guardé $219, el 19% de lo que recibí.'},
+  nov:{name:'Noviembre',ing:1125,fij:270,var:690,
+    rows:[['Pan de dulce','v',555,'15'],['Antojos (chilaquiles, cuernitos, Boing)','v',135,'4'],['Pasaje Metro','f',190,'19'],['Pasaje Mexibús','f',80,'4']],
+    note:'En noviembre el pan de dulce fue el 58% de todo lo que gasté en el mes.'}
+};
+const catColor={'Pan de dulce':C.pink,'Desayunos familiares':'#f2a3b5','Desayunos y antojos':'#f2a3b5','Pasaje Metro':C.ink,'Pasaje Mexibús':C.deep,'Tortillas':'#c9b98a','Cuernito':C.teal};
+const colorOf=n=>catColor[n]||(n.startsWith('Antojos')?C.teal:C.mute);
+
+/* grouped bars */
+(function(){
+  const s=document.getElementById('chartBars'),W=480,H=260,L=46,R=10,T=14,B=30,max=1400;
+  const y=v=>T+(H-T-B)*(1-v/max);
+  for(let v=0;v<=max;v+=350){el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:C.line},s);el('text',{x:L-6,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.mute,'font-family':'Space Mono'},s,v.toLocaleString('en-US'))}
+  const keys=['sep','oct','nov'],gw=(W-L-R)/3,bw=30;
+  keys.forEach((k,i)=>{const m=months[k],g=m.fij+m.var,a=m.ing-g,cx=L+gw*i+gw/2;
+    [[m.ing,C.ink],[g,C.pink],[a,C.teal]].forEach(([v,c],j)=>{const x=cx+(j-1.5)*bw+2;
+      el('rect',{x,y:y(v),width:bw-4,height:y(0)-y(v),fill:c,stroke:C.ink,'stroke-width':1.2},s);
+      el('text',{x:x+(bw-4)/2,y:y(v)-4,'text-anchor':'middle','font-size':10,fill:C.ink,'font-family':'Space Mono'},s,v.toLocaleString('en-US'))});
+    el('text',{x:cx,y:H-10,'text-anchor':'middle','font-size':13,fill:C.ink,'font-family':'Anton'},s,m.name.toUpperCase())});
+  el('line',{x1:L,x2:W-R,y1:y(0),y2:y(0),stroke:C.ink,'stroke-width':1.5},s);
+})();
+
+/* stacked fijos/variables */
+(function(){
+  const s=document.getElementById('chartStack'),W=380,H=260,L=40,R=10,T=14,B=30,max=1200;
+  const y=v=>T+(H-T-B)*(1-v/max);
+  for(let v=0;v<=max;v+=300){el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:C.line},s);el('text',{x:L-6,y:y(v)+4,'text-anchor':'end','font-size':11,fill:C.mute,'font-family':'Space Mono'},s,v.toLocaleString('en-US'))}
+  const gw=(W-L-R)/3,bw=58;
+  ['sep','oct','nov'].forEach((k,i)=>{const m=months[k],x=L+gw*i+(gw-bw)/2,t=m.fij+m.var;
+    el('rect',{x,y:y(m.fij),width:bw,height:y(0)-y(m.fij),fill:C.ink,stroke:C.ink,'stroke-width':1.2},s);
+    el('rect',{x,y:y(t),width:bw,height:y(m.fij)-y(t),fill:C.paper2,stroke:C.ink,'stroke-width':1.2},s);
+    el('text',{x:x+bw/2,y:y(m.fij)+(y(0)-y(m.fij))/2+4,'text-anchor':'middle','font-size':10,fill:C.paper,'font-family':'Space Mono'},s,Math.round(m.fij/t*100)+'%');
+    el('text',{x:x+bw/2,y:y(t)+(y(m.fij)-y(t))/2+4,'text-anchor':'middle','font-size':10,fill:C.ink,'font-family':'Space Mono'},s,Math.round(m.var/t*100)+'%');
+    el('text',{x:x+bw/2,y:y(t)-5,'text-anchor':'middle','font-size':10,fill:C.ink,'font-family':'Space Mono'},s,fmt(t));
+    el('text',{x:x+bw/2,y:H-10,'text-anchor':'middle','font-size':13,fill:C.ink,'font-family':'Anton'},s,m.name.slice(0,3).toUpperCase())});
+  el('line',{x1:L,x2:W-R,y1:y(0),y2:y(0),stroke:C.ink,'stroke-width':1.5},s);
+})();
+
+/* donut */
+function donut(svg,parts,center,sub){
+  svg.innerHTML='';const cx=150,cy=110,r=86,ri=50,tot=parts.reduce((a,p)=>a+p.v,0);let a0=-Math.PI/2;
+  parts.forEach(p=>{const a1=a0+p.v/tot*Math.PI*2,large=a1-a0>Math.PI?1:0,
+    P=(rr,a)=>[cx+rr*Math.cos(a),cy+rr*Math.sin(a)],[x0,y0]=P(r,a0),[x1,y1]=P(r,a1),[x2,y2]=P(ri,a1),[x3,y3]=P(ri,a0);
+    el('path',{d:`M${x0} ${y0}A${r} ${r} 0 ${large} 1 ${x1} ${y1}L${x2} ${y2}A${ri} ${ri} 0 ${large} 0 ${x3} ${y3}Z`,fill:p.c,stroke:C.ink,'stroke-width':1.5},svg);
+    a0=a1});
+  el('text',{x:cx,y:cy+6,'text-anchor':'middle','font-size':24,fill:C.ink,'font-family':'Anton'},svg,center);
+  el('text',{x:cx,y:cy+22,'text-anchor':'middle','font-size':9,fill:C.mute,'font-family':'Space Mono'},svg,sub);
+}
+donut(document.getElementById('tDonut'),[{v:820,c:C.ink},{v:2212,c:C.pink}],'73%','VARIABLE');
+
+/* trimester horizontal bars */
+(function(){
+  const s=document.getElementById('tBars'),cats=[['Pan de dulce',1665,C.pink],['Pasaje Metro',640,C.ink],['Antojos',441,C.teal],['Pasaje Mexibús',180,C.deep],['Tortillas',106,'#c9b98a']];
+  const L=120,R=80,T=14,rh=44,max=1700,W=480;
+  cats.forEach(([n,v,c],i)=>{const y=T+i*rh,w=(W-L-R)*v/max;
+    el('text',{x:L-10,y:y+20,'text-anchor':'end','font-size':12.5,fill:C.ink,'font-family':'Archivo','font-weight':700},s,n);
+    el('rect',{x:L,y:y+5,width:w,height:22,fill:c,stroke:C.ink,'stroke-width':1.3},s);
+    el('text',{x:L+w+6,y:y+20,'font-size':11,fill:C.ink,'font-family':'Space Mono'},s,fmt(v)+' · '+Math.round(v/3032*100)+'%')});
+})();
+
+/* month view */
+function showMonth(k){
+  const m=months[k],g=m.fij+m.var,a=m.ing-g;
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.m===k));
+  document.getElementById('mStats').innerHTML=
+    `<div class="stat ink"><span class="mono">Ingresos</span><span class="v num">${fmt(m.ing)}</span></div>
+     <div class="stat pink"><span class="mono">Gastos</span><span class="v num">${fmt(g)}</span></div>
+     <div class="stat"><span class="mono">Ahorro</span><span class="v num">${fmt(a)} <small style="font-size:.45em">${(a/m.ing*100).toFixed(1)}%</small></span></div>
+     <div class="stat teal"><span class="mono">Fijos / variables</span><span class="v num">${(m.fij/g*100).toFixed(0)}/${(m.var/g*100).toFixed(0)}</span></div>`;
+  document.getElementById('mBody').innerHTML=m.rows.map(([n,t,v,c,e])=>
+    `<tr><td>${n}</td><td><span class="tag ${t}">${t==='f'?'Fijo':'Variable'}</span></td><td class="r num">${fmt(v)}</td><td class="r num">${c}</td></tr>`).join('');
+  document.getElementById('mTot').textContent=fmt(g);
+  document.getElementById('mTotLabel').textContent='Total gastos '+m.name.toLowerCase();
+  document.getElementById('mLabel').textContent=m.name;
+  donut(document.getElementById('mDonut'),m.rows.map(r=>({v:r[2],c:colorOf(r[0])})),fmt(g),'GASTO DEL MES');
+  document.getElementById('mLegend').innerHTML=m.rows.map(r=>`<span><i style="background:${colorOf(r[0])}"></i>${r[0].split(' (')[0]}</span>`).join('');
+  document.getElementById('mNote').textContent=m.note;
+}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>showMonth(t.dataset.m)));
+document.querySelector('.tabs').addEventListener('keydown',e=>{
+  const ks=['sep','oct','nov'],cur=ks.indexOf(document.querySelector('.tab[aria-selected="true"]').dataset.m);
+  let n=null;if(e.key==='ArrowRight')n=(cur+1)%3;if(e.key==='ArrowLeft')n=(cur+2)%3;
+  if(n!==null){showMonth(ks[n]);document.getElementById('tab-'+ks[n]).focus()}});
+showMonth('sep');
+</script>
+</body>
+</html>
